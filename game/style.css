@@ -1,0 +1,129 @@
+/* style.css — Word Weld's look. One job: the forge theme, the tile grid and
+   the readable feedback. No web fonts, no images, no network: system fonts
+   and flat colours only, so the page renders identically offline. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #17120c;
+  color: #fff6e5;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+#app { max-width: 1180px; margin: 0 auto; padding: 10px 18px 14px; }
+
+header.top {
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 3px solid #ffb020; padding-bottom: 6px; margin-bottom: 10px;
+}
+header.top .logo { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #ffb020; }
+header.top .logo span { color: #fff6e5; }
+header.top .sub { font-size: 13px; color: #d8c9a8; letter-spacing: 1px; }
+
+footer.foot {
+  margin-top: 10px; text-align: center; font-size: 12px; color: #a89878;
+  letter-spacing: 1px;
+}
+
+/* ---- start screen ---- */
+.start-wrap { display: flex; gap: 22px; }
+.start-left { flex: 1.05; }
+.badge {
+  display: inline-block; background: #ffb020; color: #17120c;
+  font-size: 12px; font-weight: 900; letter-spacing: 2px;
+  padding: 5px 10px; border-radius: 4px; margin-bottom: 8px;
+}
+.title {
+  font-size: 76px; line-height: 0.95; font-weight: 900; color: #ffb020;
+  letter-spacing: 3px; text-shadow: 0 4px 0 #7a4a00;
+}
+.tagline { font-size: 18px; margin: 10px 0; color: #ffe9bd; }
+.twist {
+  background: #2b2113; border: 2px solid #ffb020; border-radius: 10px;
+  padding: 12px 14px; font-size: 15px; line-height: 1.45;
+}
+.twist strong { color: #ffb020; }
+.howto {
+  flex: 1; background: #241b10; border: 2px solid #5c4a2a; border-radius: 10px;
+  padding: 12px 16px;
+}
+.howto h2 { font-size: 20px; letter-spacing: 2px; color: #ffb020; margin-bottom: 8px; }
+.rules { margin-left: 20px; font-size: 14.5px; line-height: 1.5; }
+.rules li { margin-bottom: 5px; }
+.controls { font-size: 13.5px; margin-top: 10px; line-height: 1.5; color: #ffe9bd; }
+.facts { font-size: 12.5px; margin-top: 8px; color: #d8c9a8; letter-spacing: 1px; }
+.big-btn {
+  display: block; margin: 12px auto 0; background: #ffb020; color: #17120c;
+  border: none; border-radius: 8px; padding: 12px 26px;
+  font-size: 19px; font-weight: 900; letter-spacing: 1px; cursor: pointer;
+  font-family: inherit; box-shadow: 0 4px 0 #7a4a00;
+}
+.big-btn:hover { background: #ffc44d; }
+.big-btn:active { transform: translateY(3px); box-shadow: none; }
+
+/* ---- play screen ---- */
+.play-wrap { display: flex; flex-direction: column; gap: 10px; }
+.stat-bar {
+  display: flex; gap: 26px; align-items: center; justify-content: center;
+  background: #241b10; border: 2px solid #5c4a2a; border-radius: 8px;
+  padding: 8px 12px; font-size: 16px; letter-spacing: 1px;
+}
+.stat-bar b { color: #ffb020; font-size: 19px; }
+.hint-btn {
+  margin-left: auto; background: #3a5a7a; color: #fff; border: none;
+  border-radius: 6px; padding: 7px 14px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
+.hint-btn:hover { background: #4a6f94; }
+.tile-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  max-width: 920px; margin: 0 auto; width: 100%;
+}
+.tile {
+  background: #fff6e5; color: #17120c; border: none; border-radius: 10px;
+  padding: 20px 8px; font-size: 26px; font-weight: 900; letter-spacing: 1px;
+  cursor: pointer; font-family: inherit; box-shadow: 0 4px 0 #8a6d3b;
+}
+.tile:hover { background: #ffe1a0; }
+.tile:focus { outline: 3px solid #ffb020; outline-offset: 2px; }
+.tile.selected { background: #ffb020; color: #17120c; box-shadow: 0 4px 0 #7a4a00; }
+.tile.hinted { background: #7fd4ff; box-shadow: 0 4px 0 #2a6a94; }
+.tile.shake { animation: shake 0.4s; background: #ff7a6b; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+.welded-strip {
+  min-height: 44px; display: flex; gap: 10px; flex-wrap: wrap;
+  align-items: center; justify-content: center;
+  background: #1e170e; border: 2px dashed #5c4a2a; border-radius: 8px;
+  padding: 8px; font-size: 14px; color: #a89878;
+}
+.welded-chip {
+  background: #2f7a3d; color: #fff; font-weight: 900; font-size: 16px;
+  letter-spacing: 1px; padding: 6px 12px; border-radius: 20px;
+}
+.feedback { text-align: center; font-size: 17px; min-height: 26px; color: #ffe9bd; }
+.feedback.good { color: #8fe388; font-weight: 700; }
+.feedback.bad { color: #ff9a8a; font-weight: 700; }
+.feedback.hint { color: #7fd4ff; font-weight: 700; }
+
+/* ---- end screen ---- */
+.end-wrap { max-width: 560px; margin: 0 auto; text-align: center; }
+.end-title { font-size: 36px; font-weight: 900; color: #ffb020; letter-spacing: 2px; }
+.rank { font-size: 18px; letter-spacing: 2px; color: #8fe388; margin: 3px 0; font-weight: 900; }
+.big-score { font-size: 62px; font-weight: 900; line-height: 1; color: #fff6e5; }
+.big-label { font-size: 13px; letter-spacing: 4px; color: #d8c9a8; margin-bottom: 6px; }
+.end-stats {
+  background: #241b10; border: 2px solid #5c4a2a; border-radius: 10px;
+  padding: 4px 18px; margin-bottom: 6px; text-align: left;
+}
+.stat-row {
+  display: flex; justify-content: space-between; font-size: 15px;
+  padding: 3px 0; border-bottom: 1px solid #3a2f1c;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-row b { color: #ffb020; }
+.end-note { font-size: 15px; color: #ffe9bd; margin-bottom: 4px; }
